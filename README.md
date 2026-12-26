@@ -28,3 +28,9 @@ quarto preview                                     # 확인 → 커밋·push하�
 ```
 
 원칙: 수치는 `data/`에 출처 URL과 함께 있는 값만 쓴다. 못 찾은 값은 null('미확인')로 둔다.
+
+## 잠금 (2026-12-26)
+사이트의 모든 HTML은 [StatiCrypt](https://github.com/robinmoisson/staticrypt)로 암호화되어 있어 비밀번호가 있어야 볼 수 있습니다.
+- 원본(`.qmd`, 데이터)은 평소처럼 평문으로 고치고 렌더합니다. 배포 직전에 `publish.yml`이 `scripts/encrypt_site.sh`를 돌려 그림과 지도, 검색 자료를 페이지 안에 넣고(`scripts/embed_data.py`) 잠급니다.
+- 비밀번호는 Actions secret `SITE_PASSWORD`에서만 받습니다. 없거나 평문이 남으면 배포가 멈춥니다. 새 데이터 파일을 사이트에 내보내도 멈추므로 `encrypt_site.sh`의 허용 목록에서 판단합니다.
+- 한계: 이 저장소가 공개라 원본과 이전 커밋(gh-pages 포함)은 평문으로 남아 있습니다.
