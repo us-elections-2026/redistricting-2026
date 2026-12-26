@@ -1,5 +1,15 @@
-/* 이 사이트 값. u-head.html은 projects/US_Congress/site_common/mk_quarto.py가 이 파일로 만든다 */
-:root{--u-bg:#fcfcf9;--u-hub-bg:#f3f3ec}
-.navbar .nav-link{color:#3d4653!important}.navbar .nav-link:hover,.navbar .nav-link.active{color:#1f3a5f!important}.navbar .nav-link.active{font-weight:700}
-.navbar .navbar-brand,.navbar .navbar-title{color:#1f3a5f!important}.navbar-toggler{border-color:#7b8490!important}.navbar-toggler-icon{filter:invert(1) brightness(.4)}
-#quarto-search .aa-DetachedSearchButtonIcon,#quarto-search .aa-DetachedSearchButtonIcon svg,#quarto-search .aa-SubmitIcon{color:#3d4653!important}
+/* 이 사이트 값. u-head.html은 projects/US_Congress/site_common/mk_quarto.py theme theme/u-site.css --list --r --elect 가 이 파일로 만든다 */
+:root{--u-bg:#f4f6fa;--u-card:#fff;--u-fg:#17243b;--u-muted:#52627a;--u-line:#c6d1e0;--u-accent:#1f4fa3}
+@media(min-width:1001px){body.r .r-two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.r-st .who{grid-column:2/4;font-size:.86rem;line-height:1.5;color:var(--soft)}.r-st{padding:9px 2px}
+.aim{margin:0}.aim>div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:2px 12px;border-top:1px solid var(--hair);padding:8px 0}.aim>div:first-child{border-top:0}.aim dt{font-size:.9rem;font-weight:600;color:var(--soft)}.aim dd{margin:0}.aim dd>b{display:block;font-size:1.12rem;line-height:1.4}.aim dd>span{font-size:.88rem;line-height:1.55;color:var(--soft)}
+@media(max-width:600px){.aim>div{grid-template-columns:minmax(0,1fr)}}
+/* 옛 화면에서 12px보다 작거나 명도 대비가 4.5에 못 미치던 글자 */
+body.r .as-of{font-family:inherit;font-size:.86rem;color:var(--soft)}body.r .rt,body.r .ty,body.r .dt,body.r .kpi .k,body.r .kpi .s{font-size:.8rem;font-family:inherit}body.r .dt,body.r .na,body.r .note,body.r .figlegend,body.r .muted,body.r .muted span,body.r .kpi .k,body.r .kpi .s{color:var(--soft)!important}
+body.r .md,body.r .pd{color:var(--dem)}body.r .mr,body.r .pr{color:var(--rep)}.rt-likely_d{background:#3b77b8!important}.rt-likely_r{background:#c4524b!important}.ty-money{color:#237032!important}
+svg.dumbbell{min-width:640px!important;max-width:760px!important;font-family:inherit!important}svg.dumbbell .tick{font-size:12.5px!important;fill:#52627a!important}svg.dumbbell .lab{font-size:13px!important}
+body.r .kpis{gap:0;border:1px solid var(--cl);border-radius:10px;background:var(--paper);overflow:hidden;grid-template-columns:repeat(4,minmax(0,1fr))}body.r .kpi{border:0;border-left:1px solid var(--hair);border-radius:0;background:none}body.r .kpi:first-child{border-left:0}body.r .kpi .v{font-family:inherit;font-size:1.3rem;font-weight:750;color:var(--c)}
+@media(max-width:700px){body.r .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}body.r .kpi:nth-child(odd){border-left:0}body.r .kpi:nth-child(n+3){border-top:1px solid var(--hair)}}
+body.r .lead{border-left:5px solid var(--c);background:var(--card2);border-radius:8px;padding:10px 14px;font-size:1rem;color:var(--ink)!important}body.r .lead *{color:inherit}table.matrix tr.grp td{background:var(--tint)}
+body.r main a.no-external text{fill:#1f4fa3}
+body.r .lead>*:last-child{margin-bottom:0}

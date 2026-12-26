@@ -28,6 +28,11 @@ LOG = load("district_log.json")
 FEC = load("fec.json")
 GEOSRC = load("geo_sources.json")
 CHECKED = max(s.get("checked", "") for s in STATES.values())
+ELECTION = "2026-11-03"
+BEFORE = " · 선거 전에 쓴 글입니다" if CHECKED < ELECTION else ""   # 조사를 선거 뒤에 다시 하면 저절로 빠진다
+# 선거 뒤에 확인한 결과. data/의 조사 자료는 선거 전 것이라 따로 적는다(2026-12-27 원문 확인)
+MIDTERM = "https://us-elections-2026.github.io/issues/"
+MO_RESULT = ("2026-11-03", "https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections")
 
 
 def esc(s):
@@ -119,7 +124,7 @@ def front(title, subtitle=None, toc=True):
 
 def asof_line():
     return (f'<p class="as-of">조사 기준 {CHECKED} · Cook 등급 스냅샷 {COOK["dates"][-1]} · '
-            f'FEC {FEC["as_of"]} · 일일 브리핑 {LOG["entries"][-1]["date"] if LOG["entries"] else "—"}까지</p>\n')
+            f'FEC {FEC["as_of"]} · 일일 브리핑 {LOG["entries"][-1]["date"] if LOG["entries"] else "—"}까지{BEFORE}</p>\n')
 
 
 # ── 신·구 마진 덤벨 (SVG) ───────────────────────────────────────────────
@@ -143,7 +148,7 @@ def dumbbell(rows, width=640):
     for i, (lab, o, n, href) in enumerate(rows):
         y = top + i * rh + rh / 2
         a, b = x(o), x(n)
-        out.append(f'<a href="{esc(href)}"><text x="{L - 8}" y="{y + 4:.1f}" class="lab">{esc(lab)}</text></a>')
+        out.append(f'<a class="no-external" href="{esc(href)}"><text x="{L - 8}" y="{y + 4:.1f}" class="lab">{esc(lab)}</text></a>')
         out.append(f'<line x1="{a:.1f}" y1="{y:.1f}" x2="{b:.1f}" y2="{y:.1f}" class="bar {"tod" if n > o else "tor"}"/>')
         out.append(f'<circle cx="{a:.1f}" cy="{y:.1f}" r="4" class="old"><title>{esc(lab)} 구 지도 {o:+.1f}</title></circle>')
         out.append(f'<circle cx="{b:.1f}" cy="{y:.1f}" r="5" class="new {"d" if n > 0 else "r"}"><title>{esc(lab)} 신 지도 {n:+.1f}</title></circle>')
@@ -160,24 +165,34 @@ def build_index():
     to_r = [x for x in flips if x[1]["new_pres_margin_2024"] < 0]
     to_d = [x for x in flips if x[1]["new_pres_margin_2024"] > 0]
     nat = LAND["national_trackers"][0]
-    p = [front("2026 재획정 상세 트래커", "주별 지도 변화와 영향 지역구", toc=False), asof_line()]
-    p.append("""
-::: {.lead}
-2026년 11월 하원 선거에서 **새 선거구 지도를 쓰는 주는 9곳**이다. 이 사이트는 그 9개 주에서 지도가 어떻게 바뀌었는지, 어느 지역구가 어떤 영향을 받았는지를 지역구 단위로 정리하고, 영향 지역구의 등급·모금·현지 동향을 추적한다. 제도·배경 설명은 [본 사이트 재획정 페이지](https://us-elections-2026.github.io/redistricting.html)에 있다.
-:::
+    by = lambda k: [x["name"] for x in LAND["states"] if x["status_2026"] == k]
+    used, back, block, lost = by("새 지도 사용"), by("구 지도 복귀"), by("차단"), by("부결")
+    p = [front("2026 재획정 상세 트래커", "주별 지도 변화와 영향 지역구", toc=False)]
+    p.append(f"""
+<p class="r-note"><b>{len(used)}개 주가 새 지도로 치른 11월 3일 선거에서 하원은 민주 260석, 공화 175석이 됐습니다</b>(<a href="{MIDTERM}2026-12-14.html">중간선거 사이트의 12월 20일 주간호</a>).
+새 지도를 쓴 주의 설명과 등급은 모두 선거 전인 {CHECKED[:4]}년 {int(CHECKED[5:7])}월 {int(CHECKED[8:])}일까지 조사해 쓴 글입니다. 지역구마다의 당선 결과는 이 사이트에 싣지 않았습니다. 제도와 배경은 <a href="https://us-elections-2026.github.io/redistricting.html">중간선거 사이트의 재획정 쪽</a>에 있습니다.</p>
 """)
-    p.append('<div class="kpis">')
-    kp = [("새 지도 사용 주", f"{len(ORDER)}", "미주리는 구 지도 복귀"),
-          ("집계 지역구", f"{len(alld)}", "당파 성향이 바뀐 구 중심"),
-          ("우위 정당이 뒤집힌 구", f"{len(flips)}", f"공화 쪽 {len(to_r)} · 민주 쪽 {len(to_d)} (2024 대선 기준)"),
-          ("지도 합산 순효과", "R +9", f'{esc(nat["name"].split(" — ")[0])} {esc(nat["date"][:10])} · 선거 예측 아님')]
-    for a, b, c in kp:
-        p.append(f'<div class="kpi"><div class="k">{a}</div><div class="v">{b}</div><div class="s">{c}</div></div>')
-    p.append("</div>\n")
-    p.append(f'<p class="note">순효과 출처: {link(nat["url"], nat["name"])} — "{esc(nat["net_estimate"])}". '
-             '각 지도의 잠재 효과를 더한 값이며 의석 예측이 아니다.</p>\n')
+    sq = lambda v: "".join(f'<u class="k" data-tip="{esc(n)}"></u>' for n in v)
+    row = lambda tone, mark, name, v, href: (f'<a class="r-st {tone}" href="{href}"><i aria-hidden="true">{mark}</i><b>{name}</b><strong>{len(v)}</strong>'
+                                             f'<span class="r-sq" aria-hidden="true">{sq(v)}</span><span class="who">{esc(", ".join(v))}</span></a>')
+    p.append('<div class="r-two">\n<section class="r-box">')
+    p.append(f'<div class="r-bh"><h2>재획정이 오간 {len(LAND["states"])}개 주는 어떻게 됐나</h2><span>누르면 해당 표로 갑니다</span></div>')
+    p.append(row("s-one", "✓", "새 지도로 선거를 치름", used, "#states"))
+    p.append(row("s-moved", "↩", "새 지도를 만들었지만 옛 지도로 치름", back, "#mo"))
+    p.append(row("s-fail", "✕", "법원이 막음", block, "#failed"))
+    p.append(row("s-stale", "□", "의회에서 무산되거나 채택하지 않음", lost, "#failed"))
+    p.append('<p class="r-key">네모 하나가 주 하나입니다.</p>\n</section>')
+    p.append('<section class="r-box">\n<div class="r-bh"><h2>노린 효과와 선거 뒤 평가</h2></div>')
+    p.append(f'<dl class="aim"><div><dt>지도만 놓고 본 효과</dt><dd><b class="mr">공화 +9석</b><span>9개 주 지도의 잠재 효과를 더한 값이고 예측이 아닙니다. 선거 전 집계, {link(nat["url"], "Ballotpedia " + nat["date"][:10])}</span></dd></div>'
+             f'<div><dt>우위가 뒤집힌 지역구</dt><dd><b>{len(flips)}곳</b><span><span class="mr">공화 쪽 {len(to_r)}곳</span>, <span class="md">민주 쪽 {len(to_d)}곳</span>. 2024년 대선 표를 새 경계로 다시 센 기준이고, 조사한 지역구 {len(alld)}곳 가운데서입니다. <a href="#flips">그림 보기</a></span></dd></div>'
+             f'<div><dt>선거 첫 주 평가</dt><dd><b>공화의 시도 실패</b><span>텍사스에서 순증 1석에 그쳤고, 플로리다에서는 공화에 유리하게 바뀐 선거구 3곳 이상을 민주가 가져갔습니다. <a href="{MIDTERM}2026-11-02.html">11월 8일 주간호</a></span></dd></div>'
+             f'<div><dt>12월 결선까지 본 평가</dt><dd><b>지도만의 효과는 공화 약 4석</b><span>실제 의석 증감이 아니라 새 지도가 준 이득만 어림한 값으로, Axios와 Cook의 평가를 주간호가 옮긴 것입니다. 공화가 탈환한 4곳 가운데 1곳을 빼면 모두 재획정으로 생긴 곳입니다. 루이지애나 6선거구는 12월 결선에서 공화가 가져갔습니다. <a href="{MIDTERM}2026-12-07.html">12월 13일 주간호</a></span></dd></div>'
+             f'<div><dt>미주리 주민투표</dt><dd><b>새 지도 부결</b><span>11월 3일 유권자가 2025년 지도를 물리쳤습니다. {link(MO_RESULT[1], "Ballotpedia")}</span></dd></div></dl>\n</section>\n</div>\n')
+    p.append(asof_line())
 
-    p.append("## 주별 요약 {#states}\n")
+    p.append("## 새 지도로 치른 9개 주 {#states}\n")
+    if BEFORE:
+        p.append(f'<p class="note">표의 상태와 기대치는 선거 전인 {CHECKED}까지 조사한 것입니다. 선거 결과가 아닙니다.</p>\n')
     p.append("| 주 | 그린 주체·현재 상태 | 2024 결과 | 신 지도 기대치 | 순효과(D) | 뒤집힌 구 | 소송 |\n|--------|------------------------------|--------|--------|-----:|----------|--------------------|")
     for st in ORDER:
         s = STATES[st]
@@ -194,7 +209,8 @@ def build_index():
                    for st, d in flips], key=lambda r: r[2] - r[1])
     p.append(dumbbell(rows))
 
-    p.append("## 미주리 — 새 지도를 만들었지만 본선에서는 쓰지 않는다 {#mo}\n")
+    p.append("## 미주리, 새 지도를 만들었지만 본선에는 쓰지 않았다 {#mo}\n")
+    p.append(f'<p class="r-note"><b>11월 3일 Proposition A는 부결됐습니다.</b> 2025년 지도는 앞으로의 선거에도 쓰지 않습니다({link(MO_RESULT[1], "Ballotpedia")}). 아래는 투표 전에 쓴 글입니다.</p>\n')
     p.append(MO["status_summary"] + "\n")
     p.append('\n::: {.callout-note collapse="true" title="미주리 경과"}\n')
     for t in MO["timeline"]:
