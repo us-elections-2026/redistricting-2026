@@ -20,7 +20,7 @@ toc: false
 </section>
 <section class="r-box">
 <div class="r-bh"><h2>노린 효과와 선거 뒤 평가</h2></div>
-<dl class="aim"><div><dt>지도만 놓고 본 효과</dt><dd><b class="mr">공화 +9석</b><span>9개 주 지도의 잠재 효과를 더한 값이고 예측이 아닙니다. 선거 전 집계, <a href="https://ballotpedia.org/Redistricting_ahead_of_the_2026_elections" target="_blank" rel="noopener">Ballotpedia 2026-09-28</a></span></dd></div><div><dt>우위가 뒤집힌 지역구</dt><dd><b>17곳</b><span><span class="mr">공화 쪽 11곳</span>, <span class="md">민주 쪽 6곳</span>. 2024년 대선 표를 새 경계로 다시 센 기준이고, 조사한 지역구 79곳 가운데서입니다. <a href="#flips">그림 보기</a></span></dd></div><div><dt>선거 첫 주 평가</dt><dd><b>공화의 시도 실패</b><span>텍사스에서 순증 1석에 그쳤고, 플로리다에서는 공화에 유리하게 바뀐 선거구 3곳 이상을 민주가 가져갔습니다. <a href="https://us-elections-2026.github.io/issues/2026-11-02.html">11월 8일 주간호</a></span></dd></div><div><dt>12월 결선까지 본 평가</dt><dd><b>지도만의 효과는 공화 약 4석</b><span>실제 의석 증감이 아니라 새 지도가 준 이득만 어림한 값으로, Axios와 Cook의 평가를 주간호가 옮긴 것입니다. 공화가 탈환한 4곳 가운데 1곳을 빼면 모두 재획정으로 생긴 곳입니다. 루이지애나 6선거구는 12월 결선에서 공화가 가져갔습니다. <a href="https://us-elections-2026.github.io/issues/2026-12-07.html">12월 13일 주간호</a></span></dd></div><div><dt>미주리 주민투표</dt><dd><b>새 지도 부결</b><span>11월 3일 유권자가 2025년 지도를 물리쳤습니다. <a href="https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections" target="_blank" rel="noopener">Ballotpedia</a></span></dd></div></dl>
+<dl class="aim"><div><dt>지도만 놓고 본 효과</dt><dd><b class="mr">공화 +9석</b><span>9개 주 지도의 잠재 효과를 더한 값이고 예측이 아닙니다. 선거 전 집계, <a href="https://ballotpedia.org/Redistricting_ahead_of_the_2026_elections" target="_blank" rel="noopener">Ballotpedia 2026-09-28</a></span></dd></div><div><dt>우위가 뒤집힌 지역구</dt><dd><b>17곳</b><span><span class="mr">공화 쪽 11곳</span>, <span class="md">민주 쪽 6곳</span>. 2024년 대선 표를 새 경계로 다시 센 기준이고, 조사한 지역구 79곳 가운데서입니다. <a href="#flips">그림 보기</a></span></dd></div><div><dt>선거 첫 주 평가</dt><dd><b>공화의 시도 실패</b><span>텍사스에서 순증 1석에 그쳤고, 플로리다에서는 공화에 유리하게 바뀐 선거구 3곳 이상을 민주가 가져갔습니다. <a href="https://us-elections-2026.github.io/issues/2026-11-02.html">11월 8일 주간호</a></span></dd></div><div><dt>12월 결선까지 본 평가</dt><dd><b>지도만의 효과는 공화 약 4석</b><span>실제 의석 증감이 아니라 새 지도가 준 이득만 어림한 값으로, Axios와 Cook의 평가를 주간호가 옮긴 것입니다. 공화가 탈환한 4곳 가운데 1곳을 빼면 모두 재획정으로 생긴 곳입니다. 루이지애나 6선거구는 12월 결선에서 공화가 가져갔습니다. <a href="https://us-elections-2026.github.io/issues/2026-12-07.html">12월 13일 주간호</a></span></dd></div><div><dt>미주리 주민투표</dt><dd><b>새 지도 부결</b><span>11월 3일 유권자가 2025년 지도를 물리쳤습니다. <a href="https://stlpr.org/government-politics-issues/2026-11-03/missouri-voters-reject-proposition-a-congressional-redistricting-map" target="_blank" rel="noopener">St. Louis Public Radio 2026-11-03</a></span></dd></div></dl>
 </section>
 </div>
 
@@ -50,9 +50,9 @@ toc: false
 
 ## 미주리, 새 지도를 만들었지만 본선에는 쓰지 않았다 {#mo}
 
-<p class="r-note"><b>11월 3일 Proposition A는 부결됐습니다.</b> 2025년 지도는 앞으로의 선거에도 쓰지 않습니다(<a href="https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections" target="_blank" rel="noopener">Ballotpedia</a>). 아래는 투표 전에 쓴 글입니다.</p>
+<p class="r-note"><b>11월 3일 Proposition A는 부결됐습니다.</b> 2025년 지도는 앞으로의 선거에도 쓰지 않습니다(<a href="https://stlpr.org/government-politics-issues/2026-11-03/missouri-voters-reject-proposition-a-congressional-redistricting-map" target="_blank" rel="noopener">St. Louis Public Radio 2026-11-03</a>). 아래 경과는 2026-12-27에 다시 확인했습니다.</p>
 
-주의회가 2025년 9월 캔자스시티 MO-05(클리버)를 공화 우세구로 바꾸는 새 지도를 통과시키고 9/28 주지사가 서명했으나, 시민 거부 주민투표(Proposition A)가 성립했다. 새 지도는 8/4 예비선거에 쓰였지만 주대법원이 9/3 '새 지도는 발효된 적 없다'고 판결했고, 연방대법원이 9/10에 이어 9/25 제8순회항소법원(9/21) 결정을 정지시키며 2026 본선에는 2022 지도(6R-2D)를 쓰라고 명령했다. 2025 지도의 장래 효력은 11/3 Proposition A 투표로 결정된다.
+주의회가 2025년 9월 캔자스시티 MO-05(클리버)를 공화 우세구로 바꾸는 새 지도를 통과시키고 9/28 주지사가 서명했으나, 시민 거부 주민투표(Proposition A)가 성립했다. 새 지도는 8/4 예비선거에 쓰였지만 주대법원이 9/3 '새 지도는 발효된 적 없다'고 판결했고, 연방대법원이 9/10에 이어 9/25 제8순회항소법원(9/21) 결정을 정지시키며 2026 본선에는 2022 지도(6R-2D)를 쓰라고 명령했다. 11/3 본선은 2022 지도로 치렀고, 같은 날 Proposition A가 반대 약 62%로 부결돼 2025 지도는 앞으로의 선거에도 쓰지 않는다.
 
 
 ::: {.callout-note collapse="true" title="미주리 경과"}
@@ -69,7 +69,7 @@ toc: false
 - **2026-09-10** 연방대법원, 연방지법 결정 정지 — 최종 결론까지 2022 지도 적용, 호스킨스 수용 <a href="https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections" target="_blank" rel="noopener">출처</a>
 - **2026-09-21** 제8순회항소법원, 본선에 새 지도를 쓰라고 명령(1주 유예) <a href="https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections" target="_blank" rel="noopener">출처</a>
 - **2026-09-25** 연방대법원, 항소법원·지법 결정 정지: '주법상 2026 선거에는 2022 지도를 써야 한다'(무이견). 부재자 투표 이미 시작 <a href="https://www.npr.org/2026/09/25/nx-s1-5978875/midterms-redistricting-trump-missouri" target="_blank" rel="noopener">출처</a>
-- **2026-11-03** Proposition A(2025 지도 승인 여부) 주민투표 예정 — 가결 시 이후 선거부터 2025 지도, 부결 시 2022 지도 유지 <a href="https://www.kcur.org/podcast/up-to-date/2026-09-29/missouri-proposition-a-congressional-map-2026-election" target="_blank" rel="noopener">출처</a>
+- **2026-11-03** Proposition A(2025 지도 승인 여부) 주민투표 부결. AP 집계로 반대 약 62%, 찬성 약 38%. 2025 지도는 시행되지 않고 2022 지도가 유지된다 <a href="https://stlpr.org/government-politics-issues/2026-11-03/missouri-voters-reject-proposition-a-congressional-redistricting-map" target="_blank" rel="noopener">출처</a>
 :::
 
 ## 시도했으나 무산된 주 {#failed}

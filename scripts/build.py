@@ -32,7 +32,7 @@ ELECTION = "2026-11-03"
 BEFORE = " · 선거 전에 쓴 글입니다" if CHECKED < ELECTION else ""   # 조사를 선거 뒤에 다시 하면 저절로 빠진다
 # 선거 뒤에 확인한 결과. data/의 조사 자료는 선거 전 것이라 따로 적는다(2026-12-27 원문 확인)
 MIDTERM = "https://us-elections-2026.github.io/issues/"
-MO_RESULT = ("2026-11-03", "https://ballotpedia.org/Redistricting_in_Missouri_ahead_of_the_2026_elections")
+MO_RESULT = ("2026-11-03", "https://stlpr.org/government-politics-issues/2026-11-03/missouri-voters-reject-proposition-a-congressional-redistricting-map")
 
 
 def esc(s):
@@ -187,7 +187,7 @@ def build_index():
              f'<div><dt>우위가 뒤집힌 지역구</dt><dd><b>{len(flips)}곳</b><span><span class="mr">공화 쪽 {len(to_r)}곳</span>, <span class="md">민주 쪽 {len(to_d)}곳</span>. 2024년 대선 표를 새 경계로 다시 센 기준이고, 조사한 지역구 {len(alld)}곳 가운데서입니다. <a href="#flips">그림 보기</a></span></dd></div>'
              f'<div><dt>선거 첫 주 평가</dt><dd><b>공화의 시도 실패</b><span>텍사스에서 순증 1석에 그쳤고, 플로리다에서는 공화에 유리하게 바뀐 선거구 3곳 이상을 민주가 가져갔습니다. <a href="{MIDTERM}2026-11-02.html">11월 8일 주간호</a></span></dd></div>'
              f'<div><dt>12월 결선까지 본 평가</dt><dd><b>지도만의 효과는 공화 약 4석</b><span>실제 의석 증감이 아니라 새 지도가 준 이득만 어림한 값으로, Axios와 Cook의 평가를 주간호가 옮긴 것입니다. 공화가 탈환한 4곳 가운데 1곳을 빼면 모두 재획정으로 생긴 곳입니다. 루이지애나 6선거구는 12월 결선에서 공화가 가져갔습니다. <a href="{MIDTERM}2026-12-07.html">12월 13일 주간호</a></span></dd></div>'
-             f'<div><dt>미주리 주민투표</dt><dd><b>새 지도 부결</b><span>11월 3일 유권자가 2025년 지도를 물리쳤습니다. {link(MO_RESULT[1], "Ballotpedia")}</span></dd></div></dl>\n</section>\n</div>\n')
+             f'<div><dt>미주리 주민투표</dt><dd><b>새 지도 부결</b><span>11월 3일 유권자가 2025년 지도를 물리쳤습니다. {link(MO_RESULT[1], "St. Louis Public Radio 2026-11-03")}</span></dd></div></dl>\n</section>\n</div>\n')
     p.append(asof_line())
 
     p.append("## 새 지도로 치른 9개 주 {#states}\n")
@@ -210,7 +210,7 @@ def build_index():
     p.append(dumbbell(rows))
 
     p.append("## 미주리, 새 지도를 만들었지만 본선에는 쓰지 않았다 {#mo}\n")
-    p.append(f'<p class="r-note"><b>11월 3일 Proposition A는 부결됐습니다.</b> 2025년 지도는 앞으로의 선거에도 쓰지 않습니다({link(MO_RESULT[1], "Ballotpedia")}). 아래는 투표 전에 쓴 글입니다.</p>\n')
+    p.append(f'<p class="r-note"><b>11월 3일 Proposition A는 부결됐습니다.</b> 2025년 지도는 앞으로의 선거에도 쓰지 않습니다({link(MO_RESULT[1], "St. Louis Public Radio 2026-11-03")}). 아래 경과는 {MO["checked"]}에 다시 확인했습니다.</p>\n')
     p.append(MO["status_summary"] + "\n")
     p.append('\n::: {.callout-note collapse="true" title="미주리 경과"}\n')
     for t in MO["timeline"]:
